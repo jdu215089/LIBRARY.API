@@ -1,0 +1,20 @@
+CREATE TABLE libraryapi (
+    id BIGSERIAL PRIMARY KEY,
+    username VARCHAR(30) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    is_verified BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT NOW());
+
+    CREATE TABLE categories(
+        id BIGSERIAL PRIMARY KEY,
+        name VARCHAR(60) NOT NULL UNIQUE,
+        created_at TIMESTAMP DEFAULT NOW()
+    );
+    CREATE TABLE books(
+        id BIGSERIAL PRIMARY KEY,
+        title VARCHAR(120) NOT NULL,
+        author VARCHAR(80) NOT NULL,
+        price NUMERIC(10,2)NOT NULL,
+        created_at TIMESTAMP DEFAULT NOW()
+    );
